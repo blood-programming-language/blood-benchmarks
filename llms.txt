@@ -1,0 +1,12 @@
+# blood-benchmarks
+
+> Reproducible cold-process benchmark with stdout parity. Independent community local candidate, not released.
+
+## Reference
+- [README](README.md)
+- [Implementation](bench.py)
+- [Agent skill](skills/blood-benchmarks/SKILL.md)
+- [Security](SECURITY.md)
+
+## Scope
+Trusted commands only; timings include startup, not a comparative language result.
