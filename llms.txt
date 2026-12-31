@@ -10,4 +10,6 @@
 - [Security](SECURITY.md)
 
 ## Scope
-Trusted commands only; includes process launch. Measurements are machine- and workload-specific; full four-language results pending.
+Trusted commands only; includes process launch. Measurements are machine- and workload-specific; four-language CI evidence recorded in results-ci.json.
+
+- [Raw CI samples](results-ci.json)

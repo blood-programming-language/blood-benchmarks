@@ -18,7 +18,7 @@ Use `python3 bench.py --baseline-json '["python3","-c","print(42)"]' --candidate
 |---|---|
 | What does this project do? | Fixed-workload cold-process benchmark with stdout parity. |
 | Where is the implementation? | [bench.py](bench.py). |
-| Is this production-ready? | No. Trusted commands only; includes process launch. Measurements are machine- and workload-specific; full four-language results pending. |
+| Is this production-ready? | No. Trusted commands only; includes process launch. Measurements are machine- and workload-specific; four-language CI results recorded below. |
 
 ## Reference
 
@@ -49,10 +49,23 @@ Fixed 100,000-iteration integer recurrence; 15 cold subprocess runs, Linux x86-6
 |---|---:|
 | Blood | 2.203 ms |
 | Python | 28.835 ms |
-| Rust | Not measured |
-| Go | Not measured |
+| Rust | Not measured locally |
+| Go | Not measured locally |
 
 This is a single machine and workload with startup cost, not a general performance ranking. Run `python3 compare_languages.py --runs 15` with all four compilers installed for a complete comparison.
+
+## GitHub Actions four-language comparison
+
+Measured on Ubuntu 24.04 x86-64 using the same 100,000-iteration modular recurrence; 15 cold process runs per language, compilation excluded. All outputs have identical SHA-256. [Raw samples and versions](results-ci.json) · [CI run](https://github.com/blood-programming-language/blood-benchmarks/actions/runs/52958592427).
+
+| Runtime | Median wall time (ms) |
+|---|---:|
+| Blood | 0.900 |
+| Rust | 1.076 |
+| Go | 1.702 |
+| Python | 20.228 |
+
+Results are specific to the runner, toolchain, workload and process startup. They do not show general language superiority.
 
 ## Manifest
 
