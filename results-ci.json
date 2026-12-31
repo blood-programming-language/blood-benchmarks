@@ -1,0 +1,104 @@
+{
+  "workload": "100000 modular integer recurrence iterations; cold subprocess wall time",
+  "platform": "Linux-7.0.0-1020-azure-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "versions": {
+    "Python": "3.12.3",
+    "Blood": "blood 0.0.28 (#de7e0ab5, store vintage #b6a0044a)",
+    "Go": "go version go1.26.11 linux/amd64",
+    "Rust": "rustc 1.100.1 (20ddd0171 2026-11-25)"
+  },
+  "results": {
+    "Python": {
+      "runs": 15,
+      "median_ms": 20.22816,
+      "samples_ns": [
+        21545767,
+        20818180,
+        20668988,
+        20447206,
+        20132136,
+        20310228,
+        20247750,
+        20144929,
+        20086996,
+        20086142,
+        20159943,
+        20198574,
+        20228160,
+        20507560,
+        20117609
+      ],
+      "stdout_sha256": "efcc03cc78d374629d24e2627140152f7a779e23856edbbe7e6338999912e611"
+    },
+    "Blood": {
+      "runs": 15,
+      "median_ms": 0.899587,
+      "samples_ns": [
+        981968,
+        899587,
+        894094,
+        892081,
+        893835,
+        900360,
+        923629,
+        888114,
+        913491,
+        906937,
+        901887,
+        908554,
+        873659,
+        865646,
+        887883
+      ],
+      "stdout_sha256": "efcc03cc78d374629d24e2627140152f7a779e23856edbbe7e6338999912e611"
+    },
+    "Go": {
+      "runs": 15,
+      "median_ms": 1.701935,
+      "samples_ns": [
+        1823372,
+        1763273,
+        1680513,
+        1636152,
+        1658850,
+        1769654,
+        1683422,
+        2702274,
+        1706887,
+        1701935,
+        2715135,
+        1661383,
+        1649040,
+        1685233,
+        2813654
+      ],
+      "stdout_sha256": "efcc03cc78d374629d24e2627140152f7a779e23856edbbe7e6338999912e611"
+    },
+    "Rust": {
+      "runs": 15,
+      "median_ms": 1.076279,
+      "samples_ns": [
+        1186363,
+        1086159,
+        1120770,
+        1074744,
+        1072495,
+        1108853,
+        1090567,
+        1068938,
+        1076279,
+        1117462,
+        1075609,
+        1048763,
+        1081574,
+        1037053,
+        1073410
+      ],
+      "stdout_sha256": "efcc03cc78d374629d24e2627140152f7a779e23856edbbe7e6338999912e611"
+    }
+  },
+  "limitations": "Includes process launch and output; excludes compile time; results are machine-specific, not general language rankings.",
+  "github_run": "https://github.com/blood-programming-language/blood-benchmarks/actions/runs/52958592427",
+  "source_commit": "21dc770122fd04cb779150e7145b20413c15c309"
+}

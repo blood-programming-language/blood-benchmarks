@@ -1,0 +1,20 @@
+namespace blood_benchmark
+
+pub fn checksum(n: u64) -> u64 {
+    let acc: u64 = 0
+    for i in 0..n {
+        acc = (acc * 33 + i) % 1000003
+    }
+    acc
+}
+
+pub fn main() needs { std.sys.Stdio } fails { std.sys.IoError } {
+    let result = checksum(100000)
+    std.sys.Stdio.write_out("$result\n")?
+}
+
+test "checksum recurrence" {
+    assert checksum(0) == 0
+    assert checksum(3) == 35
+    assert checksum(4) == 1158
+}
