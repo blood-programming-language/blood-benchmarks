@@ -1,12 +1,13 @@
 # blood-benchmarks
 
-> Reproducible cold-process benchmark with stdout parity. Independent community local candidate, not released.
+> Fixed-workload cold-process benchmark with stdout parity. Independent experimental community project.
 
 ## Reference
 - [README](README.md)
 - [Implementation](bench.py)
+- [Manifest](package.blood)
 - [Agent skill](skills/blood-benchmarks/SKILL.md)
 - [Security](SECURITY.md)
 
 ## Scope
-Trusted commands only; timings include startup, not a comparative language result.
+Trusted commands only; includes process launch. Measurements are machine- and workload-specific; full four-language results pending.

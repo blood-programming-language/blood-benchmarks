@@ -1,13 +1,13 @@
-# blood-benchmarks — Reproducible cold-process benchmark with stdout parity
+# blood-benchmarks — Fixed-workload cold-process benchmark with stdout parity
 
-**Reproducible cold-process benchmark with stdout parity.** Independent community project maintained by [@CodesbyFebin](https://github.com/CodesbyFebin). Part of the [Blood Programming Language organization](https://github.com/blood-programming-language), not an official upstream project.
+**Fixed-workload cold-process benchmark with stdout parity.** Independent community project maintained by [@CodesbyFebin](https://github.com/CodesbyFebin). Part of the [Blood Programming Language organization](https://github.com/blood-programming-language), not an official upstream project.
 
-Status: experimental local v0.2.0 upgrade candidate. Blood-native code targets compiler 0.0.28. GitHub publication and remote CI are separate gates.
+Status: experimental community project; Blood compiler 0.0.28. This v0.2.1 change is a review candidate until merged and CI passes.
 
 ## Verify
 
 ```sh
-python3 -m unittest discover -v
+blood check && blood test && blood lint && python3 compare_languages.py --runs 15
 ```
 
 Use `python3 bench.py --baseline-json '["python3","-c","print(42)"]' --candidate-json '["python3","-c","print(42)"]' --runs 5`. The measured ratio is workload-specific. No Blood-vs-other-language speed claim is published.
@@ -16,9 +16,9 @@ Use `python3 bench.py --baseline-json '["python3","-c","print(42)"]' --candidate
 
 | Question | Answer |
 |---|---|
-| What does this project do? | Reproducible cold-process benchmark with stdout parity. |
+| What does this project do? | Fixed-workload cold-process benchmark with stdout parity. |
 | Where is the implementation? | [bench.py](bench.py). |
-| Is this production-ready? | No. Trusted commands only; timings include startup, not a comparative language result. |
+| Is this production-ready? | No. Trusted commands only; includes process launch. Measurements are machine- and workload-specific; full four-language results pending. |
 
 ## Reference
 
@@ -29,3 +29,27 @@ Use `python3 bench.py --baseline-json '["python3","-c","print(42)"]' --candidate
 - [Support the maintainer](https://github.com/sponsors/CodesbyFebin)
 
 MIT license; upstream vendored components keep their original notices.
+
+## Related projects
+
+- [Blood Programming Language community](https://github.com/blood-programming-language)
+- [Documentation](https://blood-programming-language.github.io/libraries/blood-benchmarks/)
+- [blood-mcp](https://github.com/blood-programming-language/blood-mcp)
+- [blood-sandbox](https://github.com/blood-programming-language/blood-sandbox)
+
+## Blood toolchain
+
+Manifest: [package.blood](package.blood). Check with Blood 0.0.28: `blood check && blood test && blood lint`. The pinned shared CI also checks the build.
+
+## Recorded local experiment
+
+Fixed 100,000-iteration integer recurrence; 15 cold subprocess runs, Linux x86-64, Python 3.12.16 and Blood 0.0.28. Same stdout SHA-256. Raw samples: [results-local.json](results-local.json).
+
+| Runtime | Median wall time |
+|---|---:|
+| Blood | 2.203 ms |
+| Python | 28.835 ms |
+| Rust | Not measured |
+| Go | Not measured |
+
+This is a single machine and workload with startup cost, not a general performance ranking. Run `python3 compare_languages.py --runs 15` with all four compilers installed for a complete comparison.

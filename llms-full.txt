@@ -1,28 +1,67 @@
-# blood-benchmarks technical context
+# blood-benchmarks — Fixed-workload cold-process benchmark with stdout parity
 
-Reproducible cold-process benchmark with stdout parity
+**Fixed-workload cold-process benchmark with stdout parity.** Independent community project maintained by [@CodesbyFebin](https://github.com/CodesbyFebin). Part of the [Blood Programming Language organization](https://github.com/blood-programming-language), not an official upstream project.
 
-Status: local candidate.
-Verification: python3 -m unittest discover -v
+Status: experimental community project; Blood compiler 0.0.28. This v0.2.1 change is a review candidate until merged and CI passes.
 
-Scope: Trusted commands only; timings include startup, not a comparative language result.
+## Verify
 
-"""Compare trusted command runtimes only when observable stdout matches."""
-import argparse,hashlib,json,platform,statistics,subprocess,time
-def measure(argv,runs=5,timeout=30):
-    if not 1<=runs<=50 or not argv:raise ValueError("bad benchmark arguments")
-    times=[]; hashes=[]
-    for _ in range(runs):
-        t=time.perf_counter_ns();p=subprocess.run(argv,capture_output=True,timeout=timeout,check=True);times.append(time.perf_counter_ns()-t)
-        if len(p.stdout)>1_000_000:raise ValueError("output too large")
-        hashes.append(hashlib.sha256(p.stdout).hexdigest())
-    if len(set(hashes))!=1:raise ValueError("non-deterministic stdout")
-    return {"argv":argv,"runs":runs,"samples_ns":times,"median_ns":statistics.median(times),"stdout_sha256":hashes[0]}
-def compare(a,b,runs=5):
-    x,y=measure(a,runs),measure(b,runs)
-    if x["stdout_sha256"]!=y["stdout_sha256"]:raise ValueError("stdout parity failed; speed ratio would be misleading")
-    return {"machine":platform.machine(),"platform":platform.platform(),"python":platform.python_version(),"workload":"cold process wall time, includes startup","baseline":x,"candidate":y,"baseline_over_candidate":x["median_ns"]/y["median_ns"]}
-def main():
-    p=argparse.ArgumentParser(description=__doc__);p.add_argument("--baseline-json",required=True);p.add_argument("--candidate-json",required=True);p.add_argument("--runs",type=int,default=5);a=p.parse_args()
-    print(json.dumps(compare(json.loads(a.baseline_json),json.loads(a.candidate_json),a.runs),indent=2))
-if __name__=="__main__":main()
+```sh
+blood check && blood test && blood lint && python3 compare_languages.py --runs 15
+```
+
+Use `python3 bench.py --baseline-json '["python3","-c","print(42)"]' --candidate-json '["python3","-c","print(42)"]' --runs 5`. The measured ratio is workload-specific. No Blood-vs-other-language speed claim is published.
+
+## When to use
+
+| Question | Answer |
+|---|---|
+| What does this project do? | Fixed-workload cold-process benchmark with stdout parity. |
+| Where is the implementation? | [bench.py](bench.py). |
+| Is this production-ready? | No. Trusted commands only; includes process launch. Measurements are machine- and workload-specific; full four-language results pending. |
+
+## Reference
+
+- [Agent instructions](skills/blood-benchmarks/SKILL.md)
+- [Machine-readable index](llms.txt)
+- [Security policy](SECURITY.md)
+- [Upstream Blood](https://github.com/anomalyco/blood)
+- [Support the maintainer](https://github.com/sponsors/CodesbyFebin)
+
+MIT license; upstream vendored components keep their original notices.
+
+## Related projects
+
+- [Blood Programming Language community](https://github.com/blood-programming-language)
+- [Documentation](https://blood-programming-language.github.io/libraries/blood-benchmarks/)
+- [blood-mcp](https://github.com/blood-programming-language/blood-mcp)
+- [blood-sandbox](https://github.com/blood-programming-language/blood-sandbox)
+
+## Blood toolchain
+
+Manifest: [package.blood](package.blood). Check with Blood 0.0.28: `blood check && blood test && blood lint`. The pinned shared CI also checks the build.
+
+## Recorded local experiment
+
+Fixed 100,000-iteration integer recurrence; 15 cold subprocess runs, Linux x86-64, Python 3.12.16 and Blood 0.0.28. Same stdout SHA-256. Raw samples: [results-local.json](results-local.json).
+
+| Runtime | Median wall time |
+|---|---:|
+| Blood | 2.203 ms |
+| Python | 28.835 ms |
+| Rust | Not measured |
+| Go | Not measured |
+
+This is a single machine and workload with startup cost, not a general performance ranking. Run `python3 compare_languages.py --runs 15` with all four compilers installed for a complete comparison.
+
+## Manifest
+
+```blood
+Package {
+    name: "blood_benchmark"
+    version: "0.2.1"
+    entry: "blood_benchmark.main"
+    toolchain: "0.0.28"
+    caps: [.Stdio]
+}
+```
